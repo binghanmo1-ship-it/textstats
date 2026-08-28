@@ -10,6 +10,15 @@ class TestCountLines(unittest.TestCase):
     def test_multiple_lines(self):
         self.assertEqual(textstats.count_lines("a\nb\nc"), 3)
 
+    def test_empty_string_has_no_lines(self):
+        self.assertEqual(textstats.count_lines(""), 0)
+
+    def test_trailing_newline_does_not_add_a_line(self):
+        self.assertEqual(textstats.count_lines("a\n"), 1)
+
+    def test_trailing_newline_after_multiple_lines(self):
+        self.assertEqual(textstats.count_lines("a\nb\n"), 2)
+
 
 class TestCountWords(unittest.TestCase):
     def test_simple_sentence(self):

@@ -2,8 +2,12 @@
 
 
 def count_lines(text):
-    """Return the number of lines in *text*."""
-    return text.count("\n") + 1
+    """Return the number of lines in *text*.
+
+    An empty string has no lines, and a trailing newline terminates the
+    final line rather than starting a new one.
+    """
+    return len(text.splitlines())
 
 
 def count_words(text):
